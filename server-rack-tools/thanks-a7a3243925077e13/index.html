@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your Server Rack Planner | Server Rack Tools</title>
+<style>
+body{margin:0;background:#eef1f3;color:#14212b;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:32px 16px}
+h1{font-size:1.6rem;margin:0 0 8px}
+button{font:inherit;font-weight:700;background:#c2410c;color:#fff;border:0;border-radius:8px;padding:14px 18px;width:100%;cursor:pointer}
+button:focus-visible{outline:3px solid #14212b;outline-offset:2px}
+.note{color:#5a6b78;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Thank you! Your planner is ready.</h1>
+<p>Tap the button to download Server Rack Planner.xlsx. It opens in Excel, Google Sheets or Numbers.</p>
+<button id="dl" type="button">Download the planner</button>
+<p class="note" id="msg"></p>
+<p class="note">Need help? Email thbsml1@gmail.com. More free tools: <a href="/server-rack-tools/">Server Rack Tools</a>.</p>
+</main>
+<script>
+(function(){
+var msg=document.getElementById("msg");
+function go(){
+fetch("planner.txt").then(function(r){return r.text()}).then(function(t){
+var bin=atob(t.trim()),a=new Uint8Array(bin.length);
+for(var i=0;i<bin.length;i++){a[i]=bin.charCodeAt(i)}
+var blob=new Blob([a],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+var u=URL.createObjectURL(blob),l=document.createElement("a");
+l.href=u;l.download="Server Rack Planner.xlsx";document.body.appendChild(l);l.click();l.remove();
+msg.textContent="Downloading now. If nothing happens, tap the button again.";
+}).catch(function(){msg.textContent="Download problem. Email thbsml1@gmail.com and I will send it right away."});
+}
+document.getElementById("dl").addEventListener("click",go);
+go();
+})();
+</script>
+</body>
+</html>
