@@ -19,4 +19,6 @@
 <url><loc>https://fbaleaks.com/server-rack-tools/</loc><priority>0.8</priority></url>
 <url><loc>https://fbaleaks.com/server-rack-tools/cable-length/</loc><priority>0.8</priority></url>
 <url><loc>https://fbaleaks.com/server-rack-tools/ups-runtime/</loc><priority>0.8</priority></url>
+<url><loc>https://fbaleaks.com/server-rack-tools/apc-ups-runtime-calculator/</loc><priority>0.8</priority></url>
+<url><loc>https://fbaleaks.com/server-rack-tools/cyberpower-ups-runtime-calculator/</loc><priority>0.8</priority></url>
 </urlset>
