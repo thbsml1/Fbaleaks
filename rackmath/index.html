@@ -2,97 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RackMath: free server rack power and cooling calculator</title>
-<meta name="description" content="A free calculator for server rack power, cooling and electricity cost. Enter servers and watts to see kW, BTU per hour, tons of cooling, breaker amps and monthly cost.">
-<style>
-:root{--bg:#eef1f3;--card:#fff;--ink:#14212b;--steel:#5a6b78;--line:#cfd8de;--hot:#c2410c;--ok:#1f7a3a;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181e;--card:#18232b;--ink:#e8eef2;--steel:#93a5b2;--line:#2c3b46;--hot:#fb923c;--ok:#4ade80}}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:1.7rem;line-height:1.15;margin:8px 0 6px;letter-spacing:-.01em}
-.sub{color:var(--steel);margin:0 0 20px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:block;font-size:.85rem;color:var(--steel);margin-bottom:4px}
-input{width:100%;font:inherit;font-variant-numeric:tabular-nums;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
-.out div{background:var(--card);padding:14px}
-.out b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
-.out span{font-size:.82rem;color:var(--steel)}
-.out .big b{color:var(--hot)}
-h2{font-size:1.15rem;margin:24px 0 8px}
-ul{padding-left:0;list-style:none;margin:0}
-li{border-top:1px solid var(--line);padding:12px 0}
-li a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--hot)}
-li p{margin:2px 0 0;color:var(--steel);font-size:.9rem}
-.note{font-size:.82rem;color:var(--steel)}
-.cta{display:inline-block;background:var(--hot);color:#fff;padding:12px 16px;border-radius:8px;font-weight:700;text-decoration:none}
-</style>
+<meta http-equiv="refresh" content="0; url=/server-rack-tools/">
+<link rel="canonical" href="https://fbaleaks.com/server-rack-tools/">
+<meta name="robots" content="noindex">
+<title>Moved to Server Rack Tools</title>
 </head>
 <body>
-<main>
-<h1>How much power and cooling does your rack need?</h1>
-<p class="sub">Free calculator. Type your gear, get the numbers an electrician or cooling tech will ask for.</p>
-
-<div class="panel">
-<div class="grid">
-<div><label for="n">Number of servers</label><input id="n" type="number" inputmode="decimal" value="10" min="0"></div>
-<div><label for="w">Watts per server</label><input id="w" type="number" inputmode="decimal" value="500" min="0"></div>
-<div><label for="v">Circuit volts</label><input id="v" type="number" inputmode="decimal" value="208" min="1"></div>
-<div><label for="r">Electric rate ($ per kWh)</label><input id="r" type="number" inputmode="decimal" value="0.12" step="0.01" min="0"></div>
-<div><label for="p">Cooling overhead (PUE)</label><input id="p" type="number" inputmode="decimal" value="1.5" step="0.1" min="1"></div>
-</div>
-</div>
-
-<div class="out" aria-live="polite">
-<div class="big"><b id="kw">0</b><span>kW of IT load</span></div>
-<div><b id="btu">0</b><span>BTU per hour of heat</span></div>
-<div><b id="ton">0</b><span>tons of cooling</span></div>
-<div><b id="amp">0</b><span>amps (breaker size, 80% rule)</span></div>
-<div class="big"><b id="mo">$0</b><span>per month with overhead</span></div>
-<div><b id="yr">$0</b><span>per year with overhead</span></div>
-</div>
-<p class="note">Estimates from nameplate watts. Real draw is often 50 to 80 percent of nameplate. Have a licensed electrician confirm before you wire anything.</p>
-
-<h2>Gear most racks need</h2>
-<ul>
-<li><a href="https://www.amazon.com/s?k=fiber+patch+cable+LC&tag=rackmath2028-20" rel="noopener sponsored">Fiber patch cables</a><p>Short LC cables link switches and servers.</p></li>
-<li><a href="https://www.amazon.com/s?k=cat6a+patch+cable+bulk&tag=rackmath2028-20" rel="noopener sponsored">Cat6A patch cables</a><p>Bulk packs in short lengths keep racks tidy.</p></li>
-<li><a href="https://www.amazon.com/s?k=rack+mount+PDU+metered&tag=rackmath2028-20" rel="noopener sponsored">Metered rack PDU</a><p>Shows live amps so you can watch your load.</p></li>
-<li><a href="https://www.amazon.com/s?k=cage+nuts+rack+screws&tag=rackmath2028-20" rel="noopener sponsored">Cage nuts and rack screws</a><p>Cheap, and you always run out.</p></li>
-<li><a href="https://www.amazon.com/s?k=cable+management+velcro+rack&tag=rackmath2028-20" rel="noopener sponsored">Cable management</a><p>Velcro ties and rack arms.</p></li>
-</ul>
-
-<p class="note">As an Amazon Associate we earn from qualifying purchases. The links above are affiliate links, and they cost you nothing extra.</p>
-
-<h2>More calculators</h2>
-<ul><li><a href="/rackmath/cable-length/">Patch cable length calculator</a><p>Enter rack units and distance, get the length to buy.</p></li></ul>
-
-<h2>Want this as a spreadsheet?</h2>
-<p>Get the rack planner sheet with power, cooling and cost for every rack in one place.</p>
-<a class="cta" href="mailto:thbsml1@gmail.com?subject=Rack%20planner%20sheet">Email me for the planner</a>
-</main>
-<script>
-(function(){
-var ids=["n","w","v","r","p"],el={};
-ids.forEach(function(i){el[i]=document.getElementById(i);el[i].addEventListener("input",calc)});
-function f(x,d){return x.toLocaleString("en-US",{maximumFractionDigits:d})}
-function calc(){
-var n=+el.n.value||0,w=+el.w.value||0,v=+el.v.value||1,r=+el.r.value||0,p=Math.max(+el.p.value||1,1);
-var watts=n*w,kw=watts/1000,btu=watts*3.412,mo=kw*p*730*r;
-document.getElementById("kw").textContent=f(kw,2);
-document.getElementById("btu").textContent=f(btu,0);
-document.getElementById("ton").textContent=f(btu/12000,2);
-document.getElementById("amp").textContent=f(watts/v/0.8,1);
-document.getElementById("mo").textContent="$"+f(mo,0);
-document.getElementById("yr").textContent="$"+f(mo*12,0);
-}
-calc();
-})();
-</script>
+<p>This page moved. <a href="/server-rack-tools/">Go to Server Rack Tools</a>.</p>
 </body>
 </html>
