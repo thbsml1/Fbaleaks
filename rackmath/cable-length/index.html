@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patch cable length calculator for server racks | RackMath</title>
+<meta name="description" content="Free patch cable length calculator. Enter rack units, distance and slack to get the exact length to buy for Ethernet and fiber patch cables.">
+<style>
+:root{--bg:#eef1f3;--card:#fff;--ink:#14212b;--steel:#5a6b78;--line:#cfd8de;--hot:#c2410c;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#10181e;--card:#18232b;--ink:#e8eef2;--steel:#93a5b2;--line:#2c3b46;--hot:#fb923c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;line-height:1.15;margin:8px 0 6px}
+.sub{color:var(--steel);margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.85rem;color:var(--steel);margin-bottom:4px}
+input[type=number]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.chk{margin-top:12px;display:flex;gap:8px;align-items:center;color:var(--ink);font-size:1rem}
+input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.out div{background:var(--card);padding:14px}
+.out b{display:block;font-size:1.6rem}
+.out span{font-size:.82rem;color:var(--steel)}
+.out .big b{color:var(--hot)}
+h2{font-size:1.15rem;margin:24px 0 8px}
+ul{padding:0;list-style:none;margin:0}
+li{border-top:1px solid var(--line);padding:12px 0}
+li a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--hot)}
+li p{margin:2px 0 0;color:var(--steel);font-size:.9rem}
+.note{font-size:.82rem;color:var(--steel)}
+</style>
+</head>
+<body>
+<main>
+<h1>What length patch cable do you need?</h1>
+<p class="sub">Free calculator. Enter how far the cable runs and get the length to buy.</p>
+<div class="panel">
+<div class="grid">
+<div><label for="u">Rack units between ports</label><input id="u" type="number" inputmode="decimal" value="4" min="0"></div>
+<div><label for="d">Distance to next rack (feet)</label><input id="d" type="number" inputmode="decimal" value="0" min="0" step="0.5"></div>
+<div><label for="s">Slack at each end (inches)</label><input id="s" type="number" inputmode="decimal" value="6" min="0"></div>
+</div>
+<label class="chk"><input id="side" type="checkbox" checked> Routes through a side cable manager (adds 24 in)</label>
+</div>
+<div class="out" aria-live="polite">
+<div class="big"><b id="buy">0 ft</b><span>standard length to buy</span></div>
+<div><b id="raw">0 ft</b><span>exact length needed</span></div>
+</div>
+<p class="note">One rack unit is 1.75 inches. Standard lengths: 1, 2, 3, 5, 7, 10, 15, 25 and 50 feet. When in doubt, go one size up.</p>
+<h2>Patch cables by length</h2>
+<ul>
+<li><a href="https://www.amazon.com/s?k=cat6a+patch+cable+short+pack&tag=rackmath2028-20" rel="noopener sponsored">Cat6A patch cables, short packs</a><p>Good for runs inside one rack.</p></li>
+<li><a href="https://www.amazon.com/s?k=fiber+patch+cable+LC+LC+multimode&tag=rackmath2028-20" rel="noopener sponsored">LC to LC fiber patch cables</a><p>Switch to server links.</p></li>
+<li><a href="https://www.amazon.com/s?k=cat6+patch+cable+10+ft&tag=rackmath2028-20" rel="noopener sponsored">10 ft Ethernet cables</a><p>Common size for rack to rack.</p></li>
+</ul>
+<p class="note">As an Amazon Associate we earn from qualifying purchases. The links above are affiliate links, and they cost you nothing extra.</p>
+<h2>More calculators</h2>
+<ul><li><a href="/rackmath/">Rack power and cooling calculator</a><p>kW, BTU, tons of cooling and monthly cost.</p></li></ul>
+</main>
+<script>
+(function(){
+var std=[1,2,3,5,7,10,15,25,50];
+var ids=["u","d","s","side"],el={};
+ids.forEach(function(i){el[i]=document.getElementById(i);el[i].addEventListener("input",calc);el[i].addEventListener("change",calc)});
+function calc(){
+var u=+el.u.value||0,d=+el.d.value||0,s=+el.s.value||0,side=el.side.checked?24:0;
+var inches=u*1.75+d*12+2*s+side,ft=inches/12;
+var pick=0;
+for(var i=0;i<std.length;i++){if(std[i]>=ft){pick=std[i];break}}
+if(!pick){pick=Math.ceil(ft)}
+document.getElementById("raw").textContent=ft.toFixed(1)+" ft";
+document.getElementById("buy").textContent=pick+" ft";
+}
+calc();
+})();
+</script>
+</body>
+</html>
