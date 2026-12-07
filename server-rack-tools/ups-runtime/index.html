@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UPS Battery Runtime Calculator | Server Rack Tools</title>
+<meta name="description" content="Free UPS runtime calculator. Enter your load in watts and battery size to see how many minutes of backup power you get, and what UPS size to buy.">
+<link rel="canonical" href="https://fbaleaks.com/server-rack-tools/ups-runtime/">
+<style>
+:root{--bg:#eef1f3;--card:#fff;--ink:#14212b;--steel:#5a6b78;--line:#cfd8de;--hot:#c2410c;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#10181e;--card:#18232b;--ink:#e8eef2;--steel:#93a5b2;--line:#2c3b46;--hot:#fb923c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.brand{margin:0;font-weight:700}
+.brand a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--hot)}
+h1{font-size:1.7rem;line-height:1.15;margin:8px 0 6px}
+.sub{color:var(--steel);margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.85rem;color:var(--steel);margin-bottom:4px}
+input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.out div{background:var(--card);padding:14px}
+.out b{display:block;font-size:1.5rem}
+.out span{font-size:.82rem;color:var(--steel)}
+.out .big b{color:var(--hot)}
+h2{font-size:1.15rem;margin:24px 0 8px}
+ul{padding:0;list-style:none;margin:0}
+li{border-top:1px solid var(--line);padding:12px 0}
+li a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--hot)}
+li p{margin:2px 0 0;color:var(--steel);font-size:.9rem}
+.note{font-size:.82rem;color:var(--steel)}
+</style>
+</head>
+<body>
+<main>
+<p class="brand"><a href="/server-rack-tools/">Server Rack Tools</a></p>
+<h1>How long will your UPS keep the rack up?</h1>
+<p class="sub">Free calculator. Enter your load and battery size, get minutes of runtime and the UPS size to buy.</p>
+<div class="panel">
+<div class="grid">
+<div><label for="w">Load (watts)</label><input id="w" type="number" inputmode="decimal" value="2000" min="1"></div>
+<div><label for="ah">Battery size (amp-hours each)</label><input id="ah" type="number" inputmode="decimal" value="9" min="0"></div>
+<div><label for="v">Battery volts</label><input id="v" type="number" inputmode="decimal" value="12" min="1"></div>
+<div><label for="n">Number of batteries</label><input id="n" type="number" inputmode="decimal" value="4" min="1"></div>
+<div><label for="e">Inverter efficiency (%)</label><input id="e" type="number" inputmode="decimal" value="90" min="1" max="100"></div>
+<div><label for="d">Usable battery (%)</label><input id="d" type="number" inputmode="decimal" value="80" min="1" max="100"></div>
+</div>
+</div>
+<div class="out" aria-live="polite">
+<div class="big"><b id="min">0</b><span>minutes of runtime</span></div>
+<div><b id="wh">0</b><span>usable watt-hours</span></div>
+<div class="big"><b id="va">0</b><span>VA UPS to buy (80% load rule)</span></div>
+<div><b id="kw">0</b><span>kW load</span></div>
+</div>
+<p class="note">Estimates. Real runtime drops as batteries age and is shorter at heavy loads. Check the runtime chart from the UPS maker before you buy.</p>
+<h2>UPS gear</h2>
+<ul>
+<li><a href="https://www.amazon.com/s?k=rack+mount+UPS+2000VA&tag=rackmath2028-20" rel="noopener sponsored">Rack mount UPS</a><p>2U and 3U units that fit a standard rack.</p></li>
+<li><a href="https://www.amazon.com/s?k=UPS+replacement+battery+cartridge&tag=rackmath2028-20" rel="noopener sponsored">UPS replacement batteries</a><p>Swap every 3 to 5 years.</p></li>
+<li><a href="https://www.amazon.com/s?k=external+battery+pack+rack+UPS&tag=rackmath2028-20" rel="noopener sponsored">External battery packs</a><p>Add minutes of runtime to a rack UPS.</p></li>
+</ul>
+<p class="note">As an Amazon Associate we earn from qualifying purchases. The links above are affiliate links, and they cost you nothing extra.</p>
+<h2>More calculators</h2>
+<ul>
+<li><a href="/server-rack-tools/">Server rack power and cooling calculator</a><p>kW, BTU, tons of cooling and monthly cost.</p></li>
+<li><a href="/server-rack-tools/cable-length/">Patch cable length calculator</a><p>The length to buy for any run.</p></li>
+</ul>
+</main>
+<script>
+(function(){
+var ids=["w","ah","v","n","e","d"],el={};
+ids.forEach(function(i){el[i]=document.getElementById(i);el[i].addEventListener("input",calc)});
+function f(x,d){return x.toLocaleString("en-US",{maximumFractionDigits:d})}
+function calc(){
+var w=Math.max(+el.w.value||1,1),ah=+el.ah.value||0,v=+el.v.value||0,n=+el.n.value||0,e=(+el.e.value||0)/100,d=(+el.d.value||0)/100;
+var wh=ah*v*n*d*e;
+document.getElementById("wh").textContent=f(wh,0);
+document.getElementById("min").textContent=f(wh/w*60,1);
+document.getElementById("va").textContent=f(Math.ceil(w/0.9/0.8/100)*100,0);
+document.getElementById("kw").textContent=f(w/1000,2);
+}
+calc();
+})();
+</script>
+</body>
+</html>
