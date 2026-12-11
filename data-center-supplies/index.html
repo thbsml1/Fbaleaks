@@ -34,6 +34,7 @@ a{color:var(--ink)}
 <p class="brand"><a href="/server-rack-tools/">Server Rack Tools</a></p>
 <h1>Data center supplies, sourced for you</h1>
 <p class="sub">Tell us what your server room, colocation space or data center needs. We source refurbished and new servers, networking, racks, cables and power gear, and send you a quote. Based in Auburn, Indiana.</p>
+<p class="note" style="margin:-8px 0 12px">Questions? Call or text <a href="tel:+12603874505">260-387-4505</a> or email <a href="mailto:thbsml1@gmail.com">thbsml1@gmail.com</a>.</p>
 
 <div class="panel" id="quote">
 <h2 style="margin-top:0">Request a quote</h2>
@@ -47,7 +48,8 @@ a{color:var(--ink)}
 </select>
 <label for="qty">Quantity and part numbers</label><textarea id="qty" placeholder="Example: 10x Dell PowerEdge R640, 128 GB RAM, 2x 480 GB SSD"></textarea>
 <button type="submit">Send quote request</button>
-<p class="note">This opens your email app with your request filled in. Availability and pricing are confirmed in your quote.</p>
+<p class="note">We reply by email with a quote. Availability and pricing are confirmed in your quote.</p>
+<p id="st" class="note" role="status" aria-live="polite"></p>
 </form>
 </div>
 
@@ -79,14 +81,24 @@ a{color:var(--ink)}
 <li><a href="/server-rack-tools/cable-length/">Patch cable length calculator</a></li>
 <li><a href="/server-rack-tools/ups-runtime/">UPS battery runtime calculator</a></li>
 </ul>
+<p class="note">Server Rack Tools (Planetblender), Auburn, Indiana. <a href="tel:+12603874505">260-387-4505</a> &middot; <a href="mailto:thbsml1@gmail.com">thbsml1@gmail.com</a></p>
 </main>
 <script>
 (function(){
-document.getElementById("f").addEventListener("submit",function(e){
-e.preventDefault();
+var f=document.getElementById("f"),st=document.getElementById("st"),btn=f.querySelector("button");
 var g=function(i){return document.getElementById(i).value};
+function fallback(){
 var body="Name: "+g("nm")+"\nEmail: "+g("em")+"\nCompany: "+g("co")+"\nCategory: "+g("cat")+"\n\nDetails:\n"+g("qty");
 window.location.href="mailto:thbsml1@gmail.com?subject="+encodeURIComponent("Quote request: "+g("cat"))+"&body="+encodeURIComponent(body);
+}
+f.addEventListener("submit",function(e){
+e.preventDefault();
+btn.disabled=true;btn.textContent="Sending...";st.textContent="";
+var data={name:g("nm"),email:g("em"),company:g("co"),category:g("cat"),details:g("qty"),_subject:"Quote request: "+g("cat"),_template:"table",_captcha:"false"};
+fetch("https://formsubmit.co/ajax/thbsml1@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+.then(function(r){if(!r.ok)throw new Error("send failed");return r.json()})
+.then(function(j){if(String(j.success)!=="true")throw new Error("send failed");f.reset();btn.disabled=false;btn.textContent="Send quote request";st.textContent="Thank you. Your request was sent. We will email you a quote."})
+.catch(function(){btn.disabled=false;btn.textContent="Send quote request";st.textContent="We could not send that here, so we are opening your email app instead. You can also call or text 260-387-4505.";fallback()});
 });
 })();
 </script>
